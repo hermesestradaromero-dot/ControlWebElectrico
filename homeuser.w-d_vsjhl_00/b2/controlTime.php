@@ -1,0 +1,31 @@
+<?php
+
+require_once "basedata.php";
+$_id = 0;
+$on_b2 = $_POST['on_b1'];
+$off_b2 = $_POST['off_b1'];
+$on2_b2 = $_POST['on2_b1'];
+$off2_b2 = $_POST['off2_b1'];
+
+
+
+//$semana = $_POST['varsemana'];
+//$semanita = (json_encode($semana));              // Codifica la variable prosedente dde JavaScript en cadena string Json "---"
+//$semanita2 = base64_encode(json_encode($semana)); //// Codifica la variable prosedente dde JavaScript en cadena string Json y loa vuelve a dodificar en string de caracteres eb base64 "---"
+
+
+//date_default_timezone_set('America/Bogota');
+//$horax = date('h:m:s');
+
+
+$actualizar = "UPDATE sensor3 SET on_b2 ='$on_b2', off_b2 ='$off_b2', on2_b2 ='$on2_b2', off2_b2 ='$off2_b2' WHERE id=$_id";
+
+if (mysqli_query($dbconnect, $actualizar)) {
+      echo "Datos actualizados correctamente";
+} else {
+
+      echo "Error: " . $actualizar . "<br>" . mysqli_error($dbconnect);
+}
+
+$dbconnect->close();
+?>
